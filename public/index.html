@@ -1,1 +1,43 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Usage Monitor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header><div><h1>Service Usage Monitor</h1><p id="window"></p></div>
+    <form id="filters">
+      <label>Service<select id="service" name="service"><option value="">All services</option></select></label>
+    </form>
+  </header>
+  <p id="status" role="status">Loading service data…</p>
+  <div id="dashboard" hidden>
+    <section class="cards" aria-label="Headline metrics">
+      <article><h2>Request-weighted error rate</h2><strong id="error-value"></strong><p id="error-delta"></p></article>
+      <article><h2 id="latency-title"></h2><strong id="latency-value"></strong><p id="latency-delta"></p><small id="fleet"></small></article>
+      <article><h2>Valid cost</h2><strong id="cost-value"></strong><p id="cost-detail"></p><small id="cost-delta"></small></article>
+    </section>
+    <section class="attention" aria-labelledby="attention-title">
+      <h2 id="attention-title">Needs attention</h2><p id="attention"></p><small id="rule"></small>
+    </section>
+    <details id="quality"><summary id="quality-summary"></summary><ul id="quality-items"></ul></details>
+    <section class="panel" aria-labelledby="services-title">
+      <div class="panel-heading"><h2 id="services-title">Service breakdown</h2><p id="table-window"></p></div>
+      <div class="table-wrap" tabindex="0" aria-label="Scrollable service table">
+        <table><thead><tr>
+          <th scope="col"><button data-sort="service">Service</button></th>
+          <th scope="col"><button data-sort="errorRate">Error rate</button></th>
+          <th scope="col"><button data-sort="medianP95">Median daily p95</button></th>
+          <th scope="col"><button data-sort="costPer1k">Cost / 1k requests</button></th>
+          <th scope="col">Daily p95 trend</th>
+        </tr></thead><tbody id="service-rows"></tbody></table>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

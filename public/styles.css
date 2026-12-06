@@ -1,1 +1,50 @@
-
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #0e1520;
+  color: #eaf1fa;
+  --panel: #162130;
+  --line: #34465b;
+  --muted: #b1c0d0;
+  --cyan: #7ae2d8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1240px; margin: auto; padding: 38px 32px; }
+header, .panel-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+header { margin-bottom: 24px; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.04em; margin: 0; }
+h2 { font-size: .96rem; margin: 0; }
+p { margin: 7px 0; }
+header p, small, .panel-heading p, th { color: var(--muted); }
+form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+label { display: grid; gap: 4px; color: var(--muted); font-size: .82rem; }
+select, input, form button { padding: 8px 10px; background: var(--panel); color: #eaf1fa; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+article, .panel, .attention, details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+article { padding: 16px 20px; }
+article strong { display: block; font-size: clamp(1.45rem, 3vw, 2.4rem); margin-top: 5px; letter-spacing: -.04em; }
+article p { color: var(--muted); }
+.attention { margin-top: 14px; padding: 13px 18px; border-left: 4px solid #f1bc79; }
+.attention h2 { color: #ffd39a; }
+details { margin: 12px 0 16px; padding: 11px 16px; border-color: #407479; }
+summary { cursor: pointer; color: var(--cyan); font-weight: 650; }
+li { margin: 5px 0; }
+.panel { overflow: hidden; }
+.panel-heading { padding: 12px 17px; }
+.panel-heading p { font-size: .82rem; }
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th, td { border-top: 1px solid var(--line); text-align: left; padding: 7px 17px; font-size: .88rem; }
+th button { background: transparent; color: inherit; border: 0; padding: 0; font: inherit; cursor: pointer; }
+th[aria-sort] button { color: var(--cyan); }
+svg { display: block; color: var(--cyan); }
+@media (max-width: 700px) {
+  main { padding: 20px 14px; }
+  header, .panel-heading { align-items: flex-start; flex-direction: column; }
+  .cards { grid-template-columns: 1fr; gap: 8px; }
+  article { padding: 9px 12px; }
+  article strong { margin-top: 2px; }
+  .attention { margin-top: 8px; }
+}
