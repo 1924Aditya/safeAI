@@ -1,27 +1,15 @@
-# Service Usage Monitor
+# Submission: Service Usage Monitor
 
-TODO(me): <your-repo-url>
+**Repository:** https://github.com/1924Aditya/safeAI
 
-Run `npm start` with Node 20+ and open http://localhost:3000.
+**Run it:** `git clone https://github.com/1924Aditya/safeAI.git && cd safeAI && npm start`, then open http://localhost:3000 (Node 20+, no install step). `npm test` runs 12 tests; `npm run verify` adds a server smoke check.
 
-The dashboard shows weighted error rate, the slowest service and its latency change, valid cost, and data coverage. It includes a service filter, sortable sparklines, sustained regression detection, date presets and custom dates, and service search. The default view flags only search.
+**What's built:** a dashboard with weighted error rate, slowest service and its latency change, and valid cost, plus a service filter. All three stretches are included: date range with search, an auto-flagged regression with its evidence and rule, and tests for the data handling. The default view flags only `search`: p95 264 → 1,102 ms and error rate 0.84% → 2.70% against the previous seven days.
 
-## Verification
+**Data issues handled:** dropped one exact duplicate; normalized `Payments-API` casing; quarantined a conflicting Oct 19 payments row that looks like `web-gateway` data (not relabeled); left the missing `web-gateway` day empty; kept two null-p95 rows for traffic and cost; excluded one negative cost. Accounting reconciles 241 → 240 → 239 rows used, and there may be issues I didn't find.
 
-The submission checks cover fresh startup, a cold clone, 12 automated tests, an ephemeral smoke run with a deliberate failing assertion, independent Python reconciliation, and a Chromium interaction check. The screenshot is in `docs/screenshot.png`.
+**How I checked:** 12 passing tests, a smoke run that fails when I break an assertion, an independent Python recomputation matching the API on 12 values, a Chromium check, and a run from a fresh clone on my own machine.
 
-## Data issues
+**Where I stopped:** the app serves a bundled snapshot; live ingestion and review of quarantined rows are not built.
 
-- Dropped one exact payments duplicate and normalized mixed service casing.
-- Kept the historical payments match and quarantined the conflicting row as likely web-gateway.
-- Reported the missing web-gateway service-day and left it empty.
-- Kept two null-latency rows for traffic and cost.
-- Excluded one negative cost from cost metrics and accepted mixed numeric formats.
-
-The accounting reconciles from 241 source rows to 240 deduplicated rows to 239 used.
-
-## Where I stopped
-
-The app serves the bundled snapshot. Live ingestion and human quarantine review are outside scope.
-
-**TODO(me)** My next change would be a quarantine review workflow so an operator can confirm ownership and record the correction.
+**What I'd change:** a review step for quarantined rows, so an operator confirms ownership and the correction is recorded, instead of relying on one heuristic.
