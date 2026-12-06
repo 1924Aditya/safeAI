@@ -26,6 +26,10 @@ async function get(path, params) {
 let sort = { key: 'errorRate', direction: 'descending' };
 let snapshot;
 let requestId = 0;
+let bounds;
+let services = [];
+const day = 86400000;
+const daysBefore = (date, offset) => new Date(Date.parse(date) - offset * day).toISOString().slice(0, 10);
 function sparkline(points, service, window) {
   const svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('viewBox', '0 0 112 24');
@@ -144,7 +148,16 @@ async function refresh() {
   const params = new URLSearchParams(location.search);
   const dateParams = new URLSearchParams(params);
   dateParams.delete('service');
-  el('service').value = params.get('service') ?? '';
+  updateOptions(params.get('service') ?? '');
+  if (bounds?.to) {
+    const to = params.get('to') ?? bounds.to;
+    const from = params.get('from') ?? (to === bounds.to ? daysBefore(bounds.to, 6) : '');
+    const preset = ['7', '14', '30'].find(days => to === bounds.to && from === daysBefore(to, Number(days) - 1));
+    el('preset').value = preset ?? 'custom';
+    el('custom').hidden = Boolean(preset);
+    el('from').value = from;
+    el('to').value = to;
+  }
   el('dashboard').hidden = true;
   text('status', 'Loading service data…');
   try {
@@ -164,6 +177,34 @@ function navigate(params) {
   refresh();
 }
 
+function updateOptions(selected) {
+  const query = el('search').value.trim().toLowerCase();
+  el('service').replaceChildren(new Option('All services', ''), ...services
+    .filter(service => service === selected || service.includes(query))
+    .map(service => new Option(service, service)));
+  el('service').value = services.includes(selected) ? selected : '';
+}
+el('search').addEventListener('input', () => updateOptions(el('service').value));
+el('preset').addEventListener('change', () => {
+  if (el('preset').value === 'custom') {
+    el('custom').hidden = false;
+    el('from').focus();
+    return;
+  }
+  if (!bounds?.to) return;
+  const params = new URLSearchParams(location.search);
+  params.set('from', daysBefore(bounds.to, Number(el('preset').value) - 1));
+  params.set('to', bounds.to);
+  navigate(params);
+});
+el('filters').addEventListener('submit', event => {
+  event.preventDefault();
+  if (el('preset').value !== 'custom') return;
+  const params = new URLSearchParams(location.search);
+  params.set('from', el('from').value);
+  params.set('to', el('to').value);
+  navigate(params);
+});
 el('service').addEventListener('change', () => {
   const params = new URLSearchParams(location.search);
   if (el('service').value) params.set('service', el('service').value);
@@ -182,7 +223,12 @@ for (const button of document.querySelectorAll('[data-sort]')) {
 
 try {
   const [metadata, report] = await Promise.all([get('services'), get('data-quality')]);
-  for (const service of metadata.services) el('service').add(new Option(service, service));
+  services = metadata.services;
+  bounds = metadata.bounds;
+  for (const field of ['from', 'to']) {
+    el(field).min = bounds.from ?? '';
+    el(field).max = bounds.to ?? '';
+  }
   quality(report);
   await refresh();
 } catch (error) {

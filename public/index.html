@@ -12,6 +12,14 @@
   <header><div><h1>Service Usage Monitor</h1><p id="window"></p></div>
     <form id="filters">
       <label>Service<select id="service" name="service"><option value="">All services</option></select></label>
+      <label>Find a service<input id="search" type="search" placeholder="Service name"></label>
+      <label>Window<select id="preset"><option value="7">Last 7 days</option><option value="14">Last 14 days</option>
+        <option value="30">Last 30 days</option><option value="custom">Custom dates</option></select></label>
+      <div id="custom" class="custom" hidden>
+        <label>From<input id="from" type="date" required></label>
+        <label>To<input id="to" type="date" required></label>
+        <button type="submit">Apply dates</button>
+      </div>
     </form>
   </header>
   <p id="status" role="status">Loading service data…</p>

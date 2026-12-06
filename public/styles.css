@@ -48,3 +48,5 @@ svg { display: block; color: var(--cyan); }
   article strong { margin-top: 2px; }
   .attention { margin-top: 8px; }
 }
+.custom:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+#search { width: 10rem; }
